@@ -90,7 +90,7 @@ export function PostureTimer() {
         className="fixed bottom-20 right-4 md:bottom-4 z-40 flex items-center gap-1.5 rounded-full bg-card border shadow-lg px-3 py-2 text-xs font-medium active-scale"
       >
         <Clock className="h-3.5 w-3.5 text-primary" />
-        Posture
+        <span aria-live="polite">{showExercise ? "Time for a break" : "Posture"}</span>
       </button>
     );
   }
@@ -103,6 +103,7 @@ export function PostureTimer() {
           <span className="text-xs font-medium">Posture Break Timer</span>
         </div>
         <button
+          aria-label="Close posture timer"
           onClick={() => setIsOpen(false)}
           className="tap-target flex items-center justify-center"
         >
@@ -117,7 +118,10 @@ export function PostureTimer() {
               <p className="text-xs font-medium text-primary mb-1">
                 Time for a posture break!
               </p>
-              <p className="text-sm">{POSTURE_EXERCISES[currentExercise]}</p>
+              <p className="text-sm">Put your phone down and change position or walk for a minute.</p>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Optional, if comfortable: {POSTURE_EXERCISES[currentExercise]}
+              </p>
             </div>
             <button
               onClick={dismissExercise}
@@ -128,6 +132,14 @@ export function PostureTimer() {
           </div>
         ) : (
           <>
+            <div className="space-y-1">
+              <p className="text-sm font-medium">When you unlock your phone</p>
+              <p className="text-xs text-muted-foreground">
+                Support your elbows and raise the screen until you can look at it
+                comfortably with relaxed shoulders. For longer sessions, start
+                the timer as a cue to move.
+              </p>
+            </div>
             <div className="text-center">
               <span className="text-2xl font-bold tabular-nums">
                 {String(minutes).padStart(2, "0")}:
